@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" role="img" aria-label="Export invoices: split per company, run in parallel"><title>Export invoices: split per company, run in parallel</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #1a2230; }
+  .bg { fill: #ffffff; }
+  .box { fill: #ffffff; stroke: #c3cad4; stroke-width: 1.5; }
+  .hl { fill: #e8eef7; stroke: #1f4e8c; stroke-width: 2; }
+  .grp { fill: none; stroke: #aab3bf; stroke-width: 1.5; stroke-dasharray: 7 5; }
+  .zone { fill: #f4f6f9; stroke: none; }
+  .ln { fill: none; stroke: #7d8794; stroke-width: 1.8; }
+  .dash { stroke-dasharray: 6 5; }
+  .ah { fill: #7d8794; }
+  .t { font-size: 16px; font-weight: 700; }
+  .s { font-size: 13px; fill: #5a6577; }
+  .lb { font-size: 13px; fill: #3d4654; }
+  .gl { font-size: 13px; font-weight: 700; fill: #5a6577; }
+  .ti { font-size: 18px; font-weight: 700; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6eaf0; }
+    .bg { fill: #0f141b; }
+    .box { fill: #161d27; stroke: #35404f; }
+    .hl { fill: #1a2738; stroke: #7fb0f0; }
+    .grp { stroke: #4a5566; }
+    .zone { fill: #141a23; }
+    .ln { stroke: #8e99a8; }
+    .ah { fill: #8e99a8; }
+    .s, .gl { fill: #9aa5b4; }
+    .lb { fill: #c3cad4; }
+  }
+</style>
+<defs><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M10,0 L0,5 L10,10 z"/></marker></defs><rect class="bg" width="900" height="600"/><text class="ti" x="24" y="36">Export invoices: split per company, run in parallel</text><rect class="box" x="40" y="80" width="220" height="76" rx="10"/><text class="t" x="150.0" y="114.0" text-anchor="middle">Admin console</text><text class="s" x="150.0" y="138.0" text-anchor="middle">operator creates a batch</text><rect class="hl" x="330" y="80" width="240" height="76" rx="10"/><text class="t" x="450.0" y="114.0" text-anchor="middle">Data processing service</text><text class="s" x="450.0" y="138.0" text-anchor="middle">one message per company</text><rect class="box" x="640" y="80" width="220" height="76" rx="10"/><text class="t" x="750.0" y="114.0" text-anchor="middle">Kafka</text><text class="s" x="750.0" y="138.0" text-anchor="middle">topic · many partitions</text><polyline class="ln" points="260,118 322,118" marker-end="url(#e)"/><polyline class="ln" points="570,118 632,118" marker-end="url(#e)"/><rect class="grp" x="20" y="200" width="860" height="210" rx="12"/><text class="gl" x="868" y="220" text-anchor="end">Consumer group · 18 pods in prod</text><rect class="box" x="40" y="240" width="190" height="150" rx="10"/><text class="t" x="135.0" y="284.0" text-anchor="middle">Pod 1</text><text class="s" x="135.0" y="308.0" text-anchor="middle">idempotency check</text><text class="s" x="135.0" y="326.0" text-anchor="middle">generate invoices</text><text class="s" x="135.0" y="344.0" text-anchor="middle">save one by one</text><text class="s" x="135.0" y="362.0" text-anchor="middle">write totals once</text><rect class="box" x="250" y="240" width="190" height="150" rx="10"/><text class="t" x="345.0" y="284.0" text-anchor="middle">Pod 2</text><text class="s" x="345.0" y="308.0" text-anchor="middle">idempotency check</text><text class="s" x="345.0" y="326.0" text-anchor="middle">generate invoices</text><text class="s" x="345.0" y="344.0" text-anchor="middle">save one by one</text><text class="s" x="345.0" y="362.0" text-anchor="middle">write totals once</text><rect class="box" x="460" y="240" width="190" height="150" rx="10"/><text class="t" x="555.0" y="284.0" text-anchor="middle">Pod 18</text><text class="s" x="555.0" y="308.0" text-anchor="middle">idempotency check</text><text class="s" x="555.0" y="326.0" text-anchor="middle">generate invoices</text><text class="s" x="555.0" y="344.0" text-anchor="middle">save one by one</text><text class="s" x="555.0" y="362.0" text-anchor="middle">write totals once</text><text class="t" x="447" y="320" text-anchor="middle">…</text><rect class="box" x="670" y="240" width="190" height="150" rx="10"/><text class="t" x="765.0" y="293.0" text-anchor="middle">Watchdog</text><text class="s" x="765.0" y="317.0" text-anchor="middle">heartbeat every 30 s</text><text class="s" x="765.0" y="335.0" text-anchor="middle">no heartbeat 30 min</text><text class="s" x="765.0" y="353.0" text-anchor="middle">→ send again</text><polyline class="ln" points="750,156 750,190 135,190 135,232" marker-end="url(#e)"/><polyline class="ln" points="345,190 345,232" marker-end="url(#e)"/><polyline class="ln" points="555,190 555,232" marker-end="url(#e)"/><rect class="box" x="40" y="470" width="380" height="100" rx="10"/><text class="t" x="230.0" y="507.0" text-anchor="middle">Redis</text><text class="s" x="230.0" y="531.0" text-anchor="middle">generated invoices (gzip) → resume point</text><text class="s" x="230.0" y="549.0" text-anchor="middle">Redisson lock (writing totals)</text><rect class="box" x="480" y="470" width="380" height="100" rx="10"/><text class="t" x="670.0" y="507.0" text-anchor="middle">MySQL</text><text class="s" x="670.0" y="531.0" text-anchor="middle">task state · invoices · totals</text><text class="s" x="670.0" y="549.0" text-anchor="middle">batch link table (no mass UPDATE)</text><polyline class="ln" points="135,390 135,462" marker-end="url(#e)"/><polyline class="ln" points="345,390 345,430 600,430 600,462" marker-end="url(#e)"/><polyline class="ln dash" points="765,390 765,462" marker-end="url(#e)"/><text class="lb" x="775" y="430" text-anchor="start">refreshes task time</text></svg>

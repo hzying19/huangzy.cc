@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" role="img" aria-label="AI 受注入力 SaaS の現在の構成"><title>AI 受注入力 SaaS の現在の構成</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #1a2230; }
+  .bg { fill: #ffffff; }
+  .box { fill: #ffffff; stroke: #c3cad4; stroke-width: 1.5; }
+  .hl { fill: #e8eef7; stroke: #1f4e8c; stroke-width: 2; }
+  .grp { fill: none; stroke: #aab3bf; stroke-width: 1.5; stroke-dasharray: 7 5; }
+  .zone { fill: #f4f6f9; stroke: none; }
+  .ln { fill: none; stroke: #7d8794; stroke-width: 1.8; }
+  .dash { stroke-dasharray: 6 5; }
+  .ah { fill: #7d8794; }
+  .t { font-size: 16px; font-weight: 700; }
+  .s { font-size: 13px; fill: #5a6577; }
+  .lb { font-size: 13px; fill: #3d4654; }
+  .gl { font-size: 13px; font-weight: 700; fill: #5a6577; }
+  .ti { font-size: 18px; font-weight: 700; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6eaf0; }
+    .bg { fill: #0f141b; }
+    .box { fill: #161d27; stroke: #35404f; }
+    .hl { fill: #1a2738; stroke: #7fb0f0; }
+    .grp { stroke: #4a5566; }
+    .zone { fill: #141a23; }
+    .ln { stroke: #8e99a8; }
+    .ah { fill: #8e99a8; }
+    .s, .gl { fill: #9aa5b4; }
+    .lb { fill: #c3cad4; }
+  }
+</style>
+<defs><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M10,0 L0,5 L10,10 z"/></marker></defs><rect class="bg" width="900" height="640"/><text class="ti" x="24" y="36">AI 受注入力 SaaS の現在の構成</text><rect class="box" x="40" y="70" width="220" height="64" rx="10"/><text class="t" x="150.0" y="107.0" text-anchor="middle">ブラウザ</text><rect class="box" x="40" y="166" width="220" height="56" rx="10"/><text class="t" x="150.0" y="190.0" text-anchor="middle">Cognito</text><text class="s" x="150.0" y="214.0" text-anchor="middle">マネージドログイン</text><rect class="box" x="640" y="70" width="220" height="64" rx="10"/><text class="t" x="750.0" y="98.0" text-anchor="middle">注文メール</text><text class="s" x="750.0" y="122.0" text-anchor="middle">FAX 転送・添付ファイル</text><polyline class="ln" points="150,134 150,158" marker-end="url(#e)"/><text class="lb" x="160" y="152" text-anchor="start">ログイン</text><rect class="hl" x="320" y="70" width="260" height="100" rx="10"/><text class="t" x="450.0" y="107.0" text-anchor="middle">CloudFront</text><text class="s" x="450.0" y="131.0" text-anchor="middle">静的ファイル + /api/*</text><text class="s" x="450.0" y="149.0" text-anchor="middle">オリジンへ秘密ヘッダーを付与</text><polyline class="ln" points="260,102 312,102" marker-end="url(#e)"/><text class="lb" x="266" y="92" text-anchor="start">HTTPS</text><rect class="grp" x="20" y="260" width="860" height="360" rx="12"/><text class="gl" x="32" y="280">東京リージョン</text><rect class="box" x="40" y="300" width="220" height="90" rx="10"/><text class="t" x="150.0" y="332.0" text-anchor="middle">S3</text><text class="s" x="150.0" y="356.0" text-anchor="middle">React アプリ・紹介ページ</text><text class="s" x="150.0" y="374.0" text-anchor="middle">アップロード（署名付き URL）</text><rect class="hl" x="320" y="300" width="260" height="150" rx="10"/><text class="t" x="450.0" y="344.0" text-anchor="middle">EC2 (t4g.small)</text><text class="s" x="450.0" y="368.0" text-anchor="middle">SG：CloudFront からのみ</text><text class="s" x="450.0" y="386.0" text-anchor="middle">Caddy：秘密ヘッダーを確認</text><text class="s" x="450.0" y="404.0" text-anchor="middle">Docker Compose：</text><text class="s" x="450.0" y="422.0" text-anchor="middle">Spring Boot · MySQL · Redis</text><rect class="box" x="640" y="300" width="220" height="90" rx="10"/><text class="t" x="750.0" y="332.0" text-anchor="middle">SES 受信</text><text class="s" x="750.0" y="356.0" text-anchor="middle">→ S3 に保存</text><text class="s" x="750.0" y="374.0" text-anchor="middle">→ キュー（DLQ 付き）</text><polyline class="ln" points="360,170 360,242 280,242 280,345 268,345" marker-end="url(#e)"/><text class="lb" x="290" y="300" text-anchor="start">/*</text><polyline class="ln" points="450,170 450,292" marker-end="url(#e)"/><text class="lb" x="460" y="240" text-anchor="start">/api/*</text><polyline class="ln" points="750,134 750,292" marker-end="url(#e)"/><text class="lb" x="760" y="240" text-anchor="start">MX</text><polyline class="ln" points="580,345 632,345" marker-end="url(#e)"/><text class="lb" x="590" y="336" text-anchor="start">取得</text><rect class="box" x="320" y="490" width="260" height="64" rx="10"/><text class="t" x="450.0" y="518.0" text-anchor="middle">AI（OpenAI 互換 API）</text><text class="s" x="450.0" y="542.0" text-anchor="middle">会社ごとの日次上限</text><polyline class="ln" points="450,450 450,482" marker-end="url(#e)"/><rect class="box" x="40" y="490" width="220" height="100" rx="10"/><text class="t" x="150.0" y="527.0" text-anchor="middle">運用</text><text class="s" x="150.0" y="551.0" text-anchor="middle">ECR + SSM でデプロイ（SSH なし）</text><text class="s" x="150.0" y="569.0" text-anchor="middle">Terraform で全体を管理</text><rect class="box" x="640" y="490" width="220" height="100" rx="10"/><text class="t" x="750.0" y="518.0" text-anchor="middle">監視</text><text class="s" x="750.0" y="542.0" text-anchor="middle">CloudWatch → SNS → メール</text><text class="s" x="750.0" y="560.0" text-anchor="middle">5xx · 急増 · CPU · DLQ</text><text class="s" x="750.0" y="578.0" text-anchor="middle">障害時の自動復旧</text></svg>

@@ -1,0 +1,89 @@
+---
+import '../styles/global.css';
+import { t, base, type Lang, REPO_URL } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Path of this page without the language prefix, e.g. "cases/foo/" */
+  path?: string;
+}
+
+const { lang, title, description, path = '' } = Astro.props;
+const s = t(lang);
+const other: Lang = lang === 'ja' ? 'en' : 'ja';
+const pageTitle = title ? `${title} | ${s.name}` : s.siteTitle;
+const desc = description ?? s.tagline;
+const site = 'https://huangzy.cc';
+const href = (l: Lang) => `${site}${base(l)}${path}`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={href(lang)} />
+    <link rel="alternate" hreflang="ja" href={href('ja')} />
+    <link rel="alternate" hreflang="en" href={href('en')} />
+    <link rel="alternate" hreflang="x-default" href={href('ja')} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={href(lang)} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={base(lang)}>{s.name}</a>
+        <nav class="site-nav">
+          <a href={`${base(lang)}#work`}>{s.navWork}</a>
+          <a href={`${base(lang)}#cloud`}>{s.navCloud}</a>
+          <a href={`${base(lang)}resume/`}>{s.navResume}</a>
+          <a class="hide-sm" href={`${base(lang)}#contact`}>{s.navContact}</a>
+          <a class="lang" href={`${base(other)}${path}`} hreflang={other} lang={other}>{s.langLabel}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} {s.name}</span>
+        <span>
+          {s.footer} <a href={REPO_URL}>{s.source}</a>
+          <span id="visits" hidden> · {s.visits}: <b></b></span>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      // Visit counter: API Gateway → Lambda → DynamoDB. Counts once per browser session.
+      const el = document.getElementById('visits');
+      if (el) {
+        let first = true;
+        try {
+          first = !sessionStorage.getItem('counted');
+          sessionStorage.setItem('counted', '1');
+        } catch {}
+        fetch('/api/visits', { method: first ? 'POST' : 'GET' })
+          .then((r) => (r.ok ? r.json() : Promise.reject()))
+          .then((d) => {
+            if (typeof d.count === 'number') {
+              el.querySelector('b')!.textContent = d.count.toLocaleString();
+              el.hidden = false;
+            }
+          })
+          .catch(() => {});
+      }
+    </script>
+  </body>
+</html>

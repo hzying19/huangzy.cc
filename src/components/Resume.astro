@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { t, caseUrl, type Lang, jobs, education } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const cases = (await getCollection('cases', (e) => e.id.startsWith(`${lang}/`))).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Base lang={lang} title={s.resumeTitle} path="resume/">
+  <div class="wrap">
+    <section>
+      <h1>{s.resumeTitle}</h1>
+      <p class="lead">{s.role} · {s.location}<br />{s.visa}</p>
+
+      <h2>{s.experience}</h2>
+      <ul class="timeline">
+        {jobs[lang].map((j) => (
+          <li>
+            <h3>{j.company}</h3>
+            <p class="sub">{j.period} · {j.title} · {j.place}</p>
+            <div class="stack">{j.stack}</div>
+            <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>{s.workTitle} / {s.cloudTitle}</h2>
+      <ul>
+        {cases.map((e) => (
+          <li><a href={caseUrl(lang, e.id.split('/')[1])}>{e.data.title}</a> <span class="stack">({e.data.period})</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>{s.skillsTitle}</h2>
+      <dl class="kv">
+        {s.skills.map((x) => (<><dt>{x.k}</dt><dd>{x.v}</dd></>))}
+        <dt>{s.languages}</dt><dd>{s.languagesText}</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>{s.education}</h2>
+      <ul class="timeline">
+        {education[lang].map((e) => (
+          <li><h3>{e.school}</h3><p class="sub">{e.period} · {e.degree}</p></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>

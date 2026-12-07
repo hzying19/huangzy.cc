@@ -1,0 +1,35 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { t, base, type Lang } from '../i18n';
+
+interface Props { lang: Lang; entry: CollectionEntry<'cases'> }
+const { lang, entry } = Astro.props;
+const s = t(lang);
+const slug = entry.id.split('/')[1];
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<Base lang={lang} title={d.title} description={d.summary} path={`cases/${slug}/`}>
+  <div class="wrap">
+    <div class="case-head">
+      <p><a href={`${base(lang)}#${d.kind}`}>{s.backHome}</a></p>
+      <h1>{d.title}</h1>
+      <p class="summary">{d.summary}</p>
+      <dl class="case-meta">
+        <dt>{s.period}</dt><dd>{d.period}</dd>
+        <dt>{s.myRole}</dt><dd>{d.role}</dd>
+        <dt>{s.stackLabel}</dt><dd><ul class="tags">{d.stack.map((x) => <li>{x}</li>)}</ul></dd>
+      </dl>
+      <div class="stats">
+        {d.metrics.map((m) => (
+          <div class="stat"><div class="v">{m.value}</div><div class="l">{m.label}</div></div>
+        ))}
+      </div>
+    </div>
+    <article class="prose">
+      <Content />
+    </article>
+  </div>
+</Base>

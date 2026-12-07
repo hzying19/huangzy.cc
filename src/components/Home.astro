@@ -1,0 +1,118 @@
+---
+import { getCollection } from 'astro:content';
+import { t, base, caseUrl, type Lang, EMAIL_USER, EMAIL_DOMAIN, GITHUB_URL, LINKEDIN_URL, jobs } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+
+const all = (await getCollection('cases', (e) => e.id.startsWith(`${lang}/`))).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const slug = (id: string) => id.split('/')[1];
+const work = all.filter((e) => e.data.kind === 'work');
+const cloud = all.filter((e) => e.data.kind === 'cloud');
+const thisSite = cloud.find((e) => slug(e.id) === 'this-site');
+---
+
+<section class="hero">
+  <div class="wrap">
+    <h1>{s.name}</h1>
+    <p class="name-sub">{s.nameSub}</p>
+    <p class="role">{s.role}</p>
+    <p class="tagline">{s.tagline}</p>
+    <p class="meta">{s.location} · {s.visa}</p>
+    <div class="actions">
+      <a class="btn primary" href="#contact">{s.navContact}</a>
+      <a class="btn" href={`${base(lang)}resume/`}>{s.navResume}</a>
+      {thisSite && <a class="btn" href={caseUrl(lang, 'this-site')}>{s.howBuilt}</a>}
+    </div>
+    <div class="stats">
+      {s.stats.map((x) => (
+        <div class="stat"><div class="v">{x.value}</div><div class="l">{x.label}</div></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>{s.workTitle}</h2>
+    <p class="lead">{s.workLead}</p>
+    <div class="cards">
+      {work.map((e) => (
+        <a class="card" href={caseUrl(lang, slug(e.id))}>
+          <div class="period">{e.data.period}</div>
+          <h3>{e.data.title}</h3>
+          <p>{e.data.summary}</p>
+          <ul class="tags">{e.data.stack.slice(0, 6).map((x) => <li>{x}</li>)}</ul>
+          <span class="more">{s.readMore} →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="cloud">
+  <div class="wrap">
+    <h2>{s.cloudTitle}</h2>
+    <p class="lead">{s.cloudLead}</p>
+    <div class="cards three">
+      {cloud.map((e) => (
+        <a class="card" href={caseUrl(lang, slug(e.id))}>
+          <div class="period">{e.data.period}</div>
+          <h3>{e.data.title}</h3>
+          <p>{e.data.summary}</p>
+          <ul class="tags">{e.data.stack.slice(0, 6).map((x) => <li>{x}</li>)}</ul>
+          <span class="more">{s.readMore} →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>{s.experience}</h2>
+    <ul class="timeline">
+      {jobs[lang].map((j) => (
+        <li>
+          <h3>{j.company}</h3>
+          <p class="sub">{j.period} · {j.title} · {j.place}</p>
+        </li>
+      ))}
+    </ul>
+    <p><a href={`${base(lang)}resume/`}>{s.navResume} →</a></p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>{s.skillsTitle}</h2>
+    <dl class="kv">
+      {s.skills.map((x) => (<><dt>{x.k}</dt><dd>{x.v}</dd></>))}
+      <dt>{s.languages}</dt><dd>{s.languagesText}</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>{s.contactTitle}</h2>
+    <p class="lead">{s.contactLead}</p>
+    <dl class="kv">
+      {LINKEDIN_URL && (<><dt>LinkedIn</dt><dd><a href={LINKEDIN_URL}>{LINKEDIN_URL.replace('https://www.', '').replace(/\/$/, '')}</a></dd></>)}
+      {EMAIL_USER && (<><dt>{s.email}</dt><dd><a id="mail" data-u={EMAIL_USER} data-d={EMAIL_DOMAIN}>{EMAIL_USER} [at] {EMAIL_DOMAIN}</a></dd></>)}
+      <dt>GitHub</dt><dd><a href={GITHUB_URL}>{GITHUB_URL.replace('https://', '')}</a></dd>
+    </dl>
+  </div>
+</section>
+
+<script>
+  const a = document.getElementById('mail') as HTMLAnchorElement | null;
+  if (a) {
+    const addr = `${a.dataset.u}@${a.dataset.d}`;
+    a.href = `mailto:${addr}`;
+    a.textContent = addr;
+  }
+</script>

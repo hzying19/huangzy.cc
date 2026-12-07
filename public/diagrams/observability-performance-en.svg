@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-label="Prometheus monitoring for networks the centre can't reach"><title>Prometheus monitoring for networks the centre can't reach</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #1a2230; }
+  .bg { fill: #ffffff; }
+  .box { fill: #ffffff; stroke: #c3cad4; stroke-width: 1.5; }
+  .hl { fill: #e8eef7; stroke: #1f4e8c; stroke-width: 2; }
+  .grp { fill: none; stroke: #aab3bf; stroke-width: 1.5; stroke-dasharray: 7 5; }
+  .zone { fill: #f4f6f9; stroke: none; }
+  .ln { fill: none; stroke: #7d8794; stroke-width: 1.8; }
+  .dash { stroke-dasharray: 6 5; }
+  .ah { fill: #7d8794; }
+  .t { font-size: 16px; font-weight: 700; }
+  .s { font-size: 13px; fill: #5a6577; }
+  .lb { font-size: 13px; fill: #3d4654; }
+  .gl { font-size: 13px; font-weight: 700; fill: #5a6577; }
+  .ti { font-size: 18px; font-weight: 700; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6eaf0; }
+    .bg { fill: #0f141b; }
+    .box { fill: #161d27; stroke: #35404f; }
+    .hl { fill: #1a2738; stroke: #7fb0f0; }
+    .grp { stroke: #4a5566; }
+    .zone { fill: #141a23; }
+    .ln { stroke: #8e99a8; }
+    .ah { fill: #8e99a8; }
+    .s, .gl { fill: #9aa5b4; }
+    .lb { fill: #c3cad4; }
+  }
+</style>
+<defs><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M10,0 L0,5 L10,10 z"/></marker></defs><rect class="bg" width="900" height="470"/><text class="ti" x="24" y="36">Prometheus monitoring for networks the centre can't reach</text><rect class="grp" x="20" y="70" width="400" height="370" rx="12"/><text class="gl" x="32" y="90">Central network</text><rect class="grp" x="480" y="70" width="400" height="370" rx="12"/><text class="gl" x="492" y="90">Province network (outbound only)</text><rect class="box" x="40" y="110" width="170" height="70" rx="10"/><text class="t" x="125.0" y="141.0" text-anchor="middle">Prometheus</text><text class="s" x="125.0" y="165.0" text-anchor="middle">pull model</text><rect class="box" x="230" y="110" width="170" height="70" rx="10"/><text class="t" x="315.0" y="150.0" text-anchor="middle">Alertmanager</text><rect class="hl" x="40" y="230" width="360" height="84" rx="10"/><text class="t" x="220.0" y="259.0" text-anchor="middle">Central agent</text><text class="s" x="220.0" y="283.0" text-anchor="middle">/metrics/{topic}/{host}/{port}</text><text class="s" x="220.0" y="301.0" text-anchor="middle">removes duplicate alerts</text><rect class="box" x="40" y="350" width="360" height="70" rx="10"/><text class="t" x="220.0" y="381.0" text-anchor="middle">RocketMQ</text><text class="s" x="220.0" y="405.0" text-anchor="middle">one topic per province · RPC messages</text><rect class="hl" x="500" y="230" width="360" height="84" rx="10"/><text class="t" x="680.0" y="259.0" text-anchor="middle">Province agent</text><text class="s" x="680.0" y="283.0" text-anchor="middle">connects out to MQ</text><text class="s" x="680.0" y="301.0" text-anchor="middle">calls /metrics, returns gzip</text><rect class="box" x="500" y="110" width="170" height="70" rx="10"/><text class="t" x="585.0" y="141.0" text-anchor="middle">Apps, VMs, DBs</text><text class="s" x="585.0" y="165.0" text-anchor="middle">/metrics</text><rect class="box" x="690" y="110" width="170" height="70" rx="10"/><text class="t" x="775.0" y="150.0" text-anchor="middle">Alert webhook</text><polyline class="ln" points="125,180 125,222" marker-end="url(#e)"/><text class="lb" x="135" y="208" text-anchor="start">scrape</text><polyline class="ln" points="315,180 315,222" marker-end="url(#e)"/><text class="lb" x="325" y="208" text-anchor="start">webhook</text><polyline class="ln" points="220,314 220,342" marker-end="url(#e)"/><polyline class="ln" points="680,314 680,385 408,385" marker-end="url(#e)"/><text class="lb" x="520" y="410" text-anchor="start">outbound connection (no inbound port)</text><polyline class="ln" points="585,230 585,188" marker-end="url(#e)"/><polyline class="ln" points="775,230 775,188" marker-end="url(#e)"/></svg>

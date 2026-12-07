@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+infra/.terraform/
+infra/*.tfstate*
+infra/backend.hcl
+infra/terraform.tfvars
+infra/build/
+*.zip
+infra/tfplan
+
+# Local working notes (not published)
+CLAUDE.md
+docs/
+lambda/visits/target/

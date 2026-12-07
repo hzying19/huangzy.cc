@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-label="Workflow engine: build nodes from a definition, keep state in the DB"><title>Workflow engine: build nodes from a definition, keep state in the DB</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #1a2230; }
+  .bg { fill: #ffffff; }
+  .box { fill: #ffffff; stroke: #c3cad4; stroke-width: 1.5; }
+  .hl { fill: #e8eef7; stroke: #1f4e8c; stroke-width: 2; }
+  .grp { fill: none; stroke: #aab3bf; stroke-width: 1.5; stroke-dasharray: 7 5; }
+  .zone { fill: #f4f6f9; stroke: none; }
+  .ln { fill: none; stroke: #7d8794; stroke-width: 1.8; }
+  .dash { stroke-dasharray: 6 5; }
+  .ah { fill: #7d8794; }
+  .t { font-size: 16px; font-weight: 700; }
+  .s { font-size: 13px; fill: #5a6577; }
+  .lb { font-size: 13px; fill: #3d4654; }
+  .gl { font-size: 13px; font-weight: 700; fill: #5a6577; }
+  .ti { font-size: 18px; font-weight: 700; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6eaf0; }
+    .bg { fill: #0f141b; }
+    .box { fill: #161d27; stroke: #35404f; }
+    .hl { fill: #1a2738; stroke: #7fb0f0; }
+    .grp { stroke: #4a5566; }
+    .zone { fill: #141a23; }
+    .ln { stroke: #8e99a8; }
+    .ah { fill: #8e99a8; }
+    .s, .gl { fill: #9aa5b4; }
+    .lb { fill: #c3cad4; }
+  }
+</style>
+<defs><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M10,0 L0,5 L10,10 z"/></marker></defs><rect class="bg" width="900" height="560"/><text class="ti" x="24" y="36">Workflow engine: build nodes from a definition, keep state in the DB</text><rect class="box" x="40" y="80" width="220" height="84" rx="10"/><text class="t" x="150.0" y="118.0" text-anchor="middle">Flow definition</text><text class="s" x="150.0" y="142.0" text-anchor="middle">nodes and transitions (DB)</text><rect class="hl" x="320" y="70" width="260" height="104" rx="10"/><text class="t" x="450.0" y="100.0" text-anchor="middle">Builder</text><text class="s" x="450.0" y="124.0" text-anchor="middle">type → NodeHandler map</text><text class="s" x="450.0" y="142.0" text-anchor="middle">same idea as MyBatis'</text><text class="s" x="450.0" y="160.0" text-anchor="middle">XMLScriptBuilder</text><rect class="box" x="640" y="80" width="220" height="84" rx="10"/><text class="t" x="750.0" y="118.0" text-anchor="middle">Graph of nodes</text><text class="s" x="750.0" y="142.0" text-anchor="middle">condition · loop · HTTP · MQ …</text><polyline class="ln" points="260,122 312,122" marker-end="url(#e)"/><polyline class="ln" points="580,122 632,122" marker-end="url(#e)"/><rect class="grp" x="20" y="220" width="860" height="130" rx="12"/><text class="gl" x="32" y="240">Same lifecycle for every node</text><rect class="box" x="60" y="260" width="200" height="64" rx="10"/><text class="t" x="160.0" y="297.0" text-anchor="middle">create</text><rect class="hl" x="350" y="260" width="200" height="64" rx="10"/><text class="t" x="450.0" y="288.0" text-anchor="middle">start</text><text class="s" x="450.0" y="312.0" text-anchor="middle">node's own logic</text><rect class="box" x="640" y="260" width="200" height="64" rx="10"/><text class="t" x="740.0" y="288.0" text-anchor="middle">finish</text><text class="s" x="740.0" y="312.0" text-anchor="middle">go to next node</text><polyline class="ln" points="260,292 342,292" marker-end="url(#e)"/><polyline class="ln" points="550,292 632,292" marker-end="url(#e)"/><rect class="box" x="60" y="420" width="260" height="100" rx="10"/><text class="t" x="190.0" y="457.0" text-anchor="middle">MQ node</text><text class="s" x="190.0" y="481.0" text-anchor="middle">sends a message, then waits</text><text class="s" x="190.0" y="499.0" text-anchor="middle">keeps nothing in memory</text><rect class="box" x="380" y="420" width="200" height="100" rx="10"/><text class="t" x="480.0" y="457.0" text-anchor="middle">MySQL</text><text class="s" x="480.0" y="481.0" text-anchor="middle">task instances</text><text class="s" x="480.0" y="499.0" text-anchor="middle">state · variables</text><rect class="hl" x="640" y="420" width="220" height="100" rx="10"/><text class="t" x="750.0" y="457.0" text-anchor="middle">Callback</text><text class="s" x="750.0" y="481.0" text-anchor="middle">on any instance</text><text class="s" x="750.0" y="499.0" text-anchor="middle">→ rebuild node → finish()</text><polyline class="ln" points="320,470 372,470" marker-end="url(#e)"/><text class="lb" x="326" y="460" text-anchor="start">save</text><polyline class="ln" points="640,470 588,470" marker-end="url(#e)"/><text class="lb" x="594" y="460" text-anchor="start">load</text><polyline class="ln dash" points="750,420 750,332" marker-end="url(#e)"/></svg>
