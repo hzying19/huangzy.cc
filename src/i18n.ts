@@ -39,7 +39,7 @@ const dict = {
     howBuilt: 'このサイトの作り方',
     skillsTitle: 'スキル',
     skills: [
-      { k: '言語', v: 'Java（主力）、SQL、Python、Bash、TypeScript' },
+      { k: '言語', v: 'Java 8 / 17 / 21（主力）、SQL、Python、Bash、TypeScript' },
       { k: 'バックエンド', v: 'Spring Boot / Cloud、MyBatis、Kafka、RocketMQ、Redis、MySQL、TiDB' },
       { k: 'AWS', v: 'S3、CloudFront、Lambda、API Gateway、DynamoDB、EC2、Cognito、SES、IAM、CloudWatch' },
       { k: 'IaC・CI/CD', v: 'Terraform、GitHub Actions（OIDC）、Jenkins、Docker、Kubernetes' },
@@ -91,7 +91,7 @@ const dict = {
     howBuilt: 'How this site is built',
     skillsTitle: 'Skills',
     skills: [
-      { k: 'Languages', v: 'Java (main), SQL, Python, Bash, TypeScript' },
+      { k: 'Languages', v: 'Java 8 / 17 / 21 (main), SQL, Python, Bash, TypeScript' },
       { k: 'Backend', v: 'Spring Boot / Cloud, MyBatis, Kafka, RocketMQ, Redis, MySQL, TiDB' },
       { k: 'AWS', v: 'S3, CloudFront, Lambda, API Gateway, DynamoDB, EC2, Cognito, SES, IAM, CloudWatch' },
       { k: 'IaC & CI/CD', v: 'Terraform, GitHub Actions (OIDC), Jenkins, Docker, Kubernetes' },
