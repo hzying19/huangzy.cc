@@ -135,11 +135,13 @@ resource "aws_cloudfront_distribution" "site" {
     response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security.id
   }
 
-  # With OAC a missing key returns 403; show the 404 page instead.
+  # 403 = a request CloudFront refuses. Answer with a bare 404 that shows nothing
+  # about the site (no name, links or scripts). Missing pages are real 404s (see the
+  # ListBucket statement in storage.tf) and get the site's normal 404 page below.
   custom_error_response {
     error_code            = 403
     response_code         = 404
-    response_page_path    = "/404.html"
+    response_page_path    = "/error.html"
     error_caching_min_ttl = 60
   }
 
