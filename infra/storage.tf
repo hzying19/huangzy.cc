@@ -48,6 +48,24 @@ data "aws_iam_policy_document" "site_bucket" {
     }
   }
 
+  # Lets S3 answer 404 (not 403) for a missing key, so a typo URL gets the site's
+  # normal 404 page and only requests CloudFront itself refuses get the bare one.
+  # Viewers can't list the bucket: query strings are not forwarded to S3.
+  statement {
+    sid       = "CloudFrontList"
+    actions   = ["s3:ListBucket"]
+    resources = [aws_s3_bucket.site.arn]
+    principals {
+      type        = "Service"
+      identifiers = ["cloudfront.amazonaws.com"]
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "AWS:SourceArn"
+      values   = [aws_cloudfront_distribution.site.arn]
+    }
+  }
+
   statement {
     sid     = "DenyInsecureTransport"
     effect  = "Deny"
