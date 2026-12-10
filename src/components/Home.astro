@@ -101,8 +101,8 @@ const thisSite = cloud.find((e) => slug(e.id) === 'this-site');
     <h2>{s.contactTitle}</h2>
     <p class="lead">{s.contactLead}</p>
     <dl class="kv">
-      {LINKEDIN_URL && (<><dt>LinkedIn</dt><dd><a href={LINKEDIN_URL}>{LINKEDIN_URL.replace('https://www.', '').replace(/\/$/, '')}</a></dd></>)}
       {EMAIL_USER && (<><dt>{s.email}</dt><dd><a id="mail" data-u={EMAIL_USER} data-d={EMAIL_DOMAIN}>{EMAIL_USER} [at] {EMAIL_DOMAIN}</a></dd></>)}
+      {LINKEDIN_URL && (<><dt>LinkedIn</dt><dd><a href={LINKEDIN_URL}>{LINKEDIN_URL.replace('https://www.', '').replace(/\/$/, '')}</a></dd></>)}
       <dt>GitHub</dt><dd><a href={GITHUB_URL}>{GITHUB_URL.replace('https://', '')}</a></dd>
     </dl>
   </div>

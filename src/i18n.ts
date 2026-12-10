@@ -5,8 +5,8 @@ export const caseUrl = (lang: Lang, slug: string) => `${base(lang)}cases/${slug}
 
 // Contact email is not decided yet. When it is, set both parts (split so that
 // simple scrapers of the HTML source don't pick it up); empty = not shown.
-export const EMAIL_USER = '';
-export const EMAIL_DOMAIN = '';
+export const EMAIL_USER = 'contact';
+export const EMAIL_DOMAIN = 'huangzy.cc';
 export const GITHUB_URL = 'https://github.com/hzying19';
 export const REPO_URL = 'https://github.com/hzying19/huangzy.cc';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/zhongying-huang/';
@@ -47,7 +47,7 @@ const dict = {
       { k: 'ネットワーク', v: 'Linux、nftables、WireGuard、Tailscale、Cloudflare Tunnel、Proxmox' },
     ],
     contactTitle: '連絡先',
-    contactLead: '採用に関するご連絡は LinkedIn のメッセージでお願いします。',
+    contactLead: '採用に関するご連絡は、メールまたは LinkedIn のメッセージでお願いします。',
     email: 'メール',
     langLabel: 'English',
     backHome: '← トップへ',
@@ -99,7 +99,7 @@ const dict = {
       { k: 'Networking', v: 'Linux, nftables, WireGuard, Tailscale, Cloudflare Tunnel, Proxmox' },
     ],
     contactTitle: 'Contact',
-    contactLead: 'For job opportunities, please send me a message on LinkedIn.',
+    contactLead: 'For job opportunities, please email me or send a message on LinkedIn.',
     email: 'Email',
     langLabel: '日本語',
     backHome: '← Home',
