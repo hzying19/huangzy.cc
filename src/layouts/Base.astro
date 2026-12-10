@@ -60,30 +60,20 @@ const href = (l: Lang) => `${site}${base(l)}${path}`;
         <span>© {new Date().getFullYear()} {s.name}</span>
         <span>
           {s.footer} <a href={REPO_URL}>{s.source}</a>
-          <span id="visits" hidden> · {s.visits}: <b></b></span>
         </span>
       </div>
     </footer>
 
     <script>
-      // Visit counter: API Gateway → Lambda → DynamoDB. Counts once per browser session.
-      const el = document.getElementById('visits');
-      if (el) {
-        let first = true;
-        try {
-          first = !sessionStorage.getItem('counted');
+      // Visit counter (not shown on the page): API Gateway → Lambda → DynamoDB.
+      // One POST per browser session, sent in the background. If sessionStorage is
+      // unavailable we skip counting rather than count every page view.
+      try {
+        if (!sessionStorage.getItem('counted')) {
           sessionStorage.setItem('counted', '1');
-        } catch {}
-        fetch('/api/visits', { method: first ? 'POST' : 'GET' })
-          .then((r) => (r.ok ? r.json() : Promise.reject()))
-          .then((d) => {
-            if (typeof d.count === 'number') {
-              el.querySelector('b')!.textContent = d.count.toLocaleString();
-              el.hidden = false;
-            }
-          })
-          .catch(() => {});
-      }
+          fetch('/api/visits', { method: 'POST', keepalive: true }).catch(() => {});
+        }
+      } catch {}
     </script>
   </body>
 </html>

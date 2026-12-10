@@ -52,7 +52,7 @@ Measured on this function (512 MB, arm64, read request):
 | With SnapStart (6 new environments) | 0.26–0.44 s | 0.23–0.29 s | about 0.5–0.7 s |
 | Warm | — | 30–90 ms | — |
 
-The page never waits for this API anyway: the counter is loaded after the page is shown, and on any error it is simply not displayed.
+The page never waits for this API anyway: the count is not shown on the page, and each browser session sends one request in the background after the page has loaded.
 
 ## What it costs
 
