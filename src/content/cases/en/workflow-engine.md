@@ -1,7 +1,7 @@
 ---
 title: "A workflow engine inspired by MyBatis"
 summary: "Designed the core of an in-house workflow engine. Node types are plugins, and flow state lives in the database, so a flow can wait for an async callback and continue on any instance."
-period: "2022-11 – 2023"
+period: "2022-11 – 2023-01"
 role: "Designed the engine core"
 stack: ["Java", "Spring Boot", "MySQL", "Redis", "Kafka / RocketMQ", "Design patterns"]
 metrics:
