@@ -166,7 +166,7 @@ export const jobs: Record<Lang, Job[]> = {
       stack: 'Spring Cloud, Netty, Kafka, Redis, MySQL, Jenkins, Docker, Kubernetes, Nacos',
       points: [
         '主要プロジェクトのアーキテクチャ設計と技術選定、コアモジュールの開発',
-        'Netty ベースの分散 HTTP 転送ゲートウェイを主担当（独自プロトコル、地域単位のクラスタ、オフヒープメモリリークの特定・修正）',
+        'Netty ベースの分散 HTTP 転送ゲートウェイを主担当（独自プロトコル、地域単位のクラスタ、オフヒープメモリリークの特定・修正）。本番規模：10 以上の省に 4,000 超のクライアント、1 日 3,000 万リクエスト超',
         '月 2 億件以上を処理するサブシステムを担当、Jenkins → Docker → Kubernetes でリリース',
         '本番の重大障害（DB トランザクションタイムアウト、CPU 100%、Redis データ消失）を解決',
         '新人 2 名の指導と技術面接官',
@@ -231,7 +231,7 @@ export const jobs: Record<Lang, Job[]> = {
       stack: 'Spring Cloud, Netty, Kafka, Redis, MySQL, Jenkins, Docker, Kubernetes, Nacos',
       points: [
         'Architecture design and technology choices for key projects; core module development',
-        'Main developer of a Netty-based distributed HTTP forwarding gateway (custom protocol, region-based clustering, found and fixed an off-heap memory leak)',
+        'Main developer of a Netty-based distributed HTTP forwarding gateway (custom protocol, region-based clustering, found and fixed an off-heap memory leak); in production: 4,000+ agents across 10+ provinces, 30M+ requests per day',
         'Owned a subsystem processing 200M+ records a month, released via Jenkins → Docker → Kubernetes',
         'Solved critical production incidents: DB transaction timeouts, CPU at 100%, lost Redis data',
         'Mentored 2 new developers; technical interviewer',
