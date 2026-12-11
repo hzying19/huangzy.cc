@@ -1,7 +1,7 @@
 ---
 title: "MyBatis に学んだワークフローエンジン"
 summary: "社内ワークフローエンジンのコアを設計。ノード種別はプラグイン化し、フローの状態は DB に保存。非同期コールバックを待ち、どのインスタンスでも処理を再開できます。"
-period: "2022-11 – 2023"
+period: "2022-11 – 2023-01"
 role: "エンジンコアの設計"
 stack: ["Java", "Spring Boot", "MySQL", "Redis", "Kafka / RocketMQ", "デザインパターン"]
 metrics:

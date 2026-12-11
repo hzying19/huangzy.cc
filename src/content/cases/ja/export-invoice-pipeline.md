@@ -1,7 +1,7 @@
 ---
 title: "輸出インボイス処理基盤：月 2 億件のバッチ"
 summary: "3,000 社以上の未処理商品データからインボイス案を生成する処理を担当。5 回の設計変更で、再実行に強く Kubernetes で水平スケールできるバッチにしました。"
-period: "2022-01 – 2022-07"
+period: "2022-03 – 2022-09"
 role: "バックエンドのモジュール構成を設計、データ処理サービスを担当"
 stack: ["Java", "Spring Cloud", "Kafka", "Redis", "Redisson", "MySQL", "MyBatis", "Docker", "Kubernetes", "Jenkins", "Nacos"]
 metrics:

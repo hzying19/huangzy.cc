@@ -18,7 +18,7 @@ const dict = {
     nameSub: 'コウ ショウエイ / Zhongying Huang',
     role: 'Java バックエンド ＆ クラウドインフラエンジニア',
     tagline:
-      '14 年以上、分散システムの設計・本番運用に携わってきました。月 2 億件のデータ処理、閉域ネットワークをまたぐ基盤設計、Kubernetes 上での運用、AWS 上での個人 SaaS 構築。設計の判断と、その理由を説明できるエンジニアです。',
+      '15 年以上、分散システムの設計・本番運用に携わってきました。月 2 億件のデータ処理、閉域ネットワークをまたぐ基盤設計、Kubernetes 上での運用、AWS 上での個人 SaaS 構築。設計の判断と、その理由を説明できるエンジニアです。',
     location: '大阪在住・東京勤務可',
     visa: '在留資格：技術・人文知識・国際業務（2028 年 7 月まで）',
     navWork: '実績',
@@ -26,7 +26,7 @@ const dict = {
     navResume: '経歴',
     navContact: '連絡先',
     stats: [
-      { value: '14+', label: '年の開発経験' },
+      { value: '15+', label: '年の開発経験' },
       { value: '2 億件', label: '月間データ処理' },
       { value: '18 Pod', label: 'Kubernetes 本番' },
       { value: '+30%', label: 'QPS 改善' },
@@ -40,7 +40,7 @@ const dict = {
     skillsTitle: 'スキル',
     skills: [
       { k: '言語', v: 'Java 8 / 17 / 21（主力）、SQL、Python、Bash、TypeScript' },
-      { k: 'バックエンド', v: 'Spring Boot / Cloud、MyBatis、Kafka、RocketMQ、Redis、MySQL、TiDB' },
+      { k: 'バックエンド', v: 'Spring Boot / Cloud、MyBatis、Netty、Kafka、RocketMQ、Redis、MySQL、TiDB' },
       { k: 'AWS', v: 'S3、CloudFront、Lambda、API Gateway、DynamoDB、EC2、Cognito、SES、IAM、CloudWatch' },
       { k: 'IaC・CI/CD', v: 'Terraform、GitHub Actions（OIDC）、Jenkins、Docker、Kubernetes' },
       { k: '監視', v: 'Prometheus、Grafana、Arthas、ClickHouse、ELK' },
@@ -69,7 +69,7 @@ const dict = {
     nameSub: '黄 忠英',
     role: 'Java Backend & Cloud Infrastructure Engineer',
     tagline:
-      '14+ years designing and running distributed systems in production: a pipeline that processes 200 million records a month, platforms that work across isolated networks, services on Kubernetes, and my own SaaS on AWS. I make design decisions and can explain why.',
+      '15+ years designing and running distributed systems in production: a pipeline that processes 200 million records a month, platforms that work across isolated networks, services on Kubernetes, and my own SaaS on AWS. I make design decisions and can explain why.',
     location: 'Based in Osaka, open to Tokyo',
     visa: 'Visa: Engineer / Specialist in Humanities / International Services (valid until July 2028)',
     navWork: 'Work',
@@ -77,7 +77,7 @@ const dict = {
     navResume: 'Resume',
     navContact: 'Contact',
     stats: [
-      { value: '14+', label: 'years of development' },
+      { value: '15+', label: 'years of development' },
       { value: '200M', label: 'records / month' },
       { value: '18 pods', label: 'on Kubernetes in prod' },
       { value: '+30%', label: 'QPS after tuning' },
@@ -91,7 +91,7 @@ const dict = {
     skillsTitle: 'Skills',
     skills: [
       { k: 'Languages', v: 'Java 8 / 17 / 21 (main), SQL, Python, Bash, TypeScript' },
-      { k: 'Backend', v: 'Spring Boot / Cloud, MyBatis, Kafka, RocketMQ, Redis, MySQL, TiDB' },
+      { k: 'Backend', v: 'Spring Boot / Cloud, MyBatis, Netty, Kafka, RocketMQ, Redis, MySQL, TiDB' },
       { k: 'AWS', v: 'S3, CloudFront, Lambda, API Gateway, DynamoDB, EC2, Cognito, SES, IAM, CloudWatch' },
       { k: 'IaC & CI/CD', v: 'Terraform, GitHub Actions (OIDC), Jenkins, Docker, Kubernetes' },
       { k: 'Observability', v: 'Prometheus, Grafana, Arthas, ClickHouse, ELK' },
@@ -153,10 +153,11 @@ export const jobs: Record<Lang, Job[]> = {
       company: '金財互聯数据服務有限公司（方欣科技の子会社）',
       place: '中国',
       period: '2022-04 – 2024-10',
-      title: 'Java エンジニア',
-      stack: 'Spring Cloud, Kafka, Redis, MySQL, Jenkins, Docker, Kubernetes, Nacos',
+      title: 'シニア Java エンジニア',
+      stack: 'Spring Cloud, Netty, Kafka, Redis, MySQL, Jenkins, Docker, Kubernetes, Nacos',
       points: [
         '主要プロジェクトのアーキテクチャ設計と技術選定、コアモジュールの開発',
+        'Netty ベースの分散 HTTP 転送ゲートウェイを主担当（独自プロトコル、地域単位のクラスタ、オフヒープメモリリークの特定・修正）',
         '月 2 億件以上を処理するサブシステムを担当、Jenkins → Docker → Kubernetes でリリース',
         '本番の重大障害（DB トランザクションタイムアウト、CPU 100%、Redis データ消失）を解決',
         '新人 2 名の指導と技術面接官',
@@ -208,10 +209,11 @@ export const jobs: Record<Lang, Job[]> = {
       company: 'Jincai Hulian Data Services (subsidiary of Fangxin Technology)',
       place: 'China',
       period: '2022-04 – 2024-10',
-      title: 'Java Engineer',
-      stack: 'Spring Cloud, Kafka, Redis, MySQL, Jenkins, Docker, Kubernetes, Nacos',
+      title: 'Senior Java Engineer',
+      stack: 'Spring Cloud, Netty, Kafka, Redis, MySQL, Jenkins, Docker, Kubernetes, Nacos',
       points: [
         'Architecture design and technology choices for key projects; core module development',
+        'Main developer of a Netty-based distributed HTTP forwarding gateway (custom protocol, region-based clustering, found and fixed an off-heap memory leak)',
         'Owned a subsystem processing 200M+ records a month, released via Jenkins → Docker → Kubernetes',
         'Solved critical production incidents: DB transaction timeouts, CPU at 100%, lost Redis data',
         'Mentored 2 new developers; technical interviewer',

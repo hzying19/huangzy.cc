@@ -1,7 +1,7 @@
 ---
 title: "Export invoice pipeline: 200 million records a month"
 summary: "Turned pending goods records into draft invoices for 3,000+ companies. Five redesigns made the batch job retry-safe and able to scale out on Kubernetes."
-period: "2022-01 – 2022-07"
+period: "2022-03 – 2022-09"
 role: "Set up the backend module structure; owned the data processing service"
 stack: ["Java", "Spring Cloud", "Kafka", "Redis", "Redisson", "MySQL", "MyBatis", "Docker", "Kubernetes", "Jenkins", "Nacos"]
 metrics:
