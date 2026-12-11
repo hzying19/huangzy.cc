@@ -134,11 +134,12 @@ export const jobs: Record<Lang, Job[]> = {
       place: '日本',
       period: '2025-07 – 2026-10',
       title: 'Java エンジニア',
-      stack: 'Java, Spring Boot, Redis, Redisson, TiDB, Prometheus',
+      stack: 'Java, Spring Boot, Redis, Redisson, TiDB, Prometheus, Claude Code',
       points: [
         '要件分析と技術設計。過剰発行やキャッシュブレークダウンなどのリリースリスクを洗い出し',
         '主要 API の負荷試験で 3,000 QPS を達成、Prometheus で主要指標の監視とアラートを設定',
-        '部門横断のチームと協力して技術方針を実装',
+        '既存システムの入出金ロジックを他チームの決済センターへ移行（本システム側の処理と API 呼び出しを調整、Claude Code で既存コードを分析）',
+        '2026 年 10 月、取引先の業務縮小により契約満了（更新なし）',
       ],
     },
     {
@@ -147,7 +148,15 @@ export const jobs: Record<Lang, Job[]> = {
       period: '2025-06 – 2025-07',
       title: 'Java エンジニア',
       stack: 'Java, Azure',
-      points: ['英語でインド・中国のチームと協力し、Azure 上のシステム障害に対応', 'タイムゾーンをまたぐ機能開発と技術検討に参加'],
+      points: ['英語でインド・中国のチームと協力し、Azure 上のシステム障害に対応', 'タイムゾーンをまたぐ機能開発と技術検討に参加', '日本の就労ビザ取得に伴い退職'],
+    },
+    {
+      company: '離職期間',
+      place: '中国',
+      period: '2024-11 – 2025-05',
+      title: '家族の手術に伴う付き添い',
+      stack: '',
+      points: [],
     },
     {
       company: '金財互聯数据服務有限公司（方欣科技の子会社）',
@@ -190,11 +199,12 @@ export const jobs: Record<Lang, Job[]> = {
       place: 'Japan',
       period: '2025-07 – 2026-10',
       title: 'Java Engineer',
-      stack: 'Java, Spring Boot, Redis, Redisson, TiDB, Prometheus',
+      stack: 'Java, Spring Boot, Redis, Redisson, TiDB, Prometheus, Claude Code',
       points: [
         'Requirements analysis and technical design; found release risks such as over-issuing and cache breakdown',
         'Load-tested key APIs to 3,000 QPS; set up Prometheus monitoring and alerts for key metrics',
-        'Worked with cross-functional teams to deliver technical plans',
+        "Moved deposit and withdrawal logic to another team's payment center (adjusted this system's flows and API calls; used Claude Code to analyze the legacy code)",
+        "Contract ended in Oct 2026 and was not renewed because the client's business shrank",
       ],
     },
     {
@@ -203,7 +213,15 @@ export const jobs: Record<Lang, Job[]> = {
       period: '2025-06 – 2025-07',
       title: 'Java Engineer',
       stack: 'Java, Azure',
-      points: ['Handled incidents of systems on Azure together with teams in India and China, in English', 'Feature development and technical discussions across time zones'],
+      points: ['Handled incidents of systems on Azure together with teams in India and China, in English', 'Feature development and technical discussions across time zones', 'Left after receiving a Japanese work visa'],
+    },
+    {
+      company: 'Career break',
+      place: 'China',
+      period: '2024-11 – 2025-05',
+      title: 'Family care (a family member\'s surgery)',
+      stack: '',
+      points: [],
     },
     {
       company: 'Jincai Hulian Data Services (subsidiary of Fangxin Technology)',
