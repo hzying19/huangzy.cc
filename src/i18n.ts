@@ -167,7 +167,7 @@ export const jobs: Record<Lang, Job[]> = {
       company: '方欣科技有限公司',
       place: '中国',
       period: '2018-09 – 2022-03',
-      title: 'Java エンジニア',
+      title: 'シニア Java 開発エンジニア',
       stack: 'Spring Boot, Kafka, Redis, Apollo, Prometheus, Grafana, ClickHouse',
       points: [
         'システム設計と基盤コンポーネント（設定センター、ログ・メッセージ・ストレージのミドルウェア）の開発',
@@ -223,7 +223,7 @@ export const jobs: Record<Lang, Job[]> = {
       company: 'Fangxin Technology',
       place: 'China',
       period: '2018-09 – 2022-03',
-      title: 'Java Engineer',
+      title: 'Senior Java Developer',
       stack: 'Spring Boot, Kafka, Redis, Apollo, Prometheus, Grafana, ClickHouse',
       points: [
         'System design and platform components: config center, logging / messaging / storage middleware',
