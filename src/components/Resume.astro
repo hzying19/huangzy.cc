@@ -23,8 +23,8 @@ const cases = (await getCollection('cases', (e) => e.id.startsWith(`${lang}/`)))
           <li>
             <h3>{j.company}</h3>
             <p class="sub">{j.period} · {j.title} · {j.place}</p>
-            <div class="stack">{j.stack}</div>
-            <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+            {j.stack && <div class="stack">{j.stack}</div>}
+            {j.points.length > 0 && <ul>{j.points.map((p) => <li>{p}</li>)}</ul>}
           </li>
         ))}
       </ul>
