@@ -23,6 +23,7 @@ Everything under `infra/` is Terraform. No resource is created by hand.
 | `src/i18n.ts` | UI text, work history, education |
 | `src/components/`, `src/layouts/`, `src/pages/` | Astro pages |
 | `tools/diagrams.py` | Generates the architecture diagrams → `public/diagrams/*-{ja,en}.svg` |
+| `tools/og_images.mjs` | Generates the link preview images → `public/og/*-{ja,en}.png` (run it after changing titles or metrics) |
 | `lambda/visits/` | Visit counter: Java 21, AWS SDK v2, Lambda SnapStart with CRaC priming; JUnit 5 tests (`mvn -f lambda/visits/pom.xml test`) |
 | `infra/` | Terraform |
 | `.github/workflows/deploy.yml` | Build, test and deploy on push to `main` |
