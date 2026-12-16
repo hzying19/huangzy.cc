@@ -48,6 +48,7 @@ resource "random_password" "origin_secret" {
 }
 
 # www / *.cloudfront.net → 301 to the apex. "/foo" → "/foo/". "/foo/" → "/foo/index.html".
+# Japanese pages → 302 to /en/ when the browser language is not Japanese (languageRedirect).
 resource "aws_cloudfront_function" "router" {
   name    = "${local.name}-router"
   runtime = "cloudfront-js-2.0"
@@ -60,11 +61,72 @@ resource "aws_cloudfront_function" "router" {
         return redirect('https://${var.domain}' + uri);
       }
       if (uri.endsWith('/')) {
+        var moved = languageRedirect(request, uri);
+        if (moved) return moved;
         request.uri = uri + 'index.html';
       } else if (!uri.split('/').pop().includes('.')) {
-        return redirect(uri + '/');
+        return redirect(localized('ja', uri) + '/');
       }
       return request;
+    }
+    // Language choice, for pages only. A /en/ URL asks for English and is never redirected.
+    //   ?lang=ja|en (the language switch link) -> remember it in a cookie, go to that version
+    //   URL without /en/ -> remembered choice, else the browser language; not Japanese -> /en/
+    //   No Accept-Language header (search engine crawlers) -> serve the Japanese page as is
+    function languageRedirect(request, uri) {
+      var isEnglish = uri.startsWith('/en/');
+      var path = isEnglish ? uri.slice(3) : uri;
+      var param = request.querystring.lang && request.querystring.lang.value;
+      if (param === 'ja' || param === 'en') {
+        var chosen = found(localized(param, path));
+        chosen.cookies = {
+          lang: { value: param, attributes: 'Path=/; Max-Age=31536000; Secure; SameSite=Lax' },
+        };
+        return chosen;
+      }
+      if (isEnglish) return null;
+      var saved = request.cookies.lang && request.cookies.lang.value;
+      var accept = request.headers['accept-language'];
+      var lang = 'ja';
+      if (saved === 'ja' || saved === 'en') {
+        lang = saved;
+      } else if (accept) {
+        lang = browserLanguage(accept.value);
+      }
+      return lang === 'en' ? found(localized('en', path)) : null;
+    }
+    // Japanese or English, whichever has the higher q (first one wins a tie); neither -> English
+    function browserLanguage(header) {
+      var best = 'en';
+      var bestQ = 0;
+      header.toLowerCase().split(',').forEach(function (item) {
+        var parts = item.split(';');
+        var lang = parts[0].trim().split('-')[0];
+        var q = 1;
+        parts.slice(1).forEach(function (p) {
+          var kv = p.trim().split('=');
+          if (kv[0] === 'q') q = parseFloat(kv[1]) || 0;
+        });
+        if ((lang === 'ja' || lang === 'en') && q > bestQ) {
+          best = lang;
+          bestQ = q;
+        }
+      });
+      return best;
+    }
+    function localized(lang, path) {
+      // Collapse leading slashes: "//host" would redirect to another site
+      return (lang === 'en' ? '/en' : '') + path.replace(/^[\/\\]+/, '/');
+    }
+    function found(location) {
+      return {
+        statusCode: 302,
+        statusDescription: 'Found',
+        headers: {
+          location: { value: location },
+          'cache-control': { value: 'no-store' },
+        },
+      };
     }
     function redirect(location) {
       return {

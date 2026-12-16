@@ -53,7 +53,7 @@ const href = (l: Lang) => `${site}${base(l)}${path}`;
           <a href={`${base(lang)}#cloud`}>{s.navCloud}</a>
           <a href={`${base(lang)}resume/`}>{s.navResume}</a>
           <a class="hide-sm" href={`${base(lang)}#contact`}>{s.navContact}</a>
-          <a class="lang" href={`${base(other)}${path}`} hreflang={other} lang={other}>{s.langLabel}</a>
+          <a class="lang" href={`${base(other)}${path}?lang=${other}`} hreflang={other} lang={other}>{s.langLabel}</a>
         </nav>
       </div>
     </header>
