@@ -133,7 +133,7 @@ export const jobs: Record<Lang, Job[]> = {
       company: '株式会社ウツギ',
       place: '日本',
       period: '2025-07 – 2026-10',
-      title: 'Java エンジニア',
+      title: 'Java エンジニア（契約社員）',
       stack: 'Java, Spring Boot, Redis, Redisson, TiDB, Prometheus, Claude Code',
       points: [
         '要件分析と技術設計。過剰発行やキャッシュブレークダウンなどのリリースリスクを洗い出し',
@@ -198,7 +198,7 @@ export const jobs: Record<Lang, Job[]> = {
       company: 'Utsugi Co., Ltd.',
       place: 'Japan',
       period: '2025-07 – 2026-10',
-      title: 'Java Engineer',
+      title: 'Java Engineer (Contract)',
       stack: 'Java, Spring Boot, Redis, Redisson, TiDB, Prometheus, Claude Code',
       points: [
         'Requirements analysis and technical design; found release risks such as over-issuing and cache breakdown',
